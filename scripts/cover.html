@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Gangway cover</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=block" rel="stylesheet" />
+<style>
+  :root { --paper:#073a50; --ink:#ffffff; --soft:#c9dce5; --rust:#f08a4b; --rule:#1d5a74; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 100%; height: 100%; }
+  body { background: var(--paper); color: var(--ink); font-family: "Figtree", -apple-system, Helvetica, Arial, sans-serif; overflow: hidden; position: relative;
+    background-image: linear-gradient(160deg, rgba(255,255,255,.05), transparent 45%), repeating-linear-gradient(-32deg, rgba(255,255,255,.035) 0 2px, transparent 2px 46px); }
+  .browser { position: absolute; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.45); outline: 1px solid var(--rule); }
+  .browser .bar { height: 34px; background: #ece9e2; display: flex; align-items: center; gap: 7px; padding: 0 14px; border-bottom: 1px solid #dcd8cf; }
+  .browser .bar i { width: 10px; height: 10px; border-radius: 50%; background: #c8c2b6; display: block; }
+  .browser .bar span { margin-left: 12px; font: 12px ui-monospace, Menlo, monospace; color: #4a5866; }
+  .browser img, .phone img { display: block; width: 100%; }
+  .phone { position: absolute; padding: 10px; background: #031d29; border-radius: 34px; box-shadow: 0 30px 70px rgba(0,0,0,.4); }
+  .phone .scr { overflow: hidden; border-radius: 24px; background: #fff; }
+  .eyebrow { font-weight: 800; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--rust); }
+  .chip { display: inline-flex; align-items: center; padding: 7px 14px; background: rgba(255,255,255,.08); border: 1px solid var(--rule); border-radius: 999px; font-size: 15px; font-weight: 600; color: #fff; }
+  h1 { font-weight: 800; letter-spacing: -.025em; }
+</style>
+</head>
+<body>
+<script>
+const q = new URLSearchParams(location.search)
+const mode = q.get("mode") || "cover"
+const S = (n) => `../screenshots/${n}.png`
+const mark = (s = 44) => `<div style="display:flex;align-items:center;gap:12px">
+  <svg width="${s}" height="${s}" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0b4f6c" stroke="#2f7896"/><path d="M5 24 L23 11" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M7 19 L23 7.5" stroke="#9cc3d3" stroke-width="1.6" stroke-linecap="round"/><path d="M21 11 H28" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="6" r="2.4" fill="#f08a4b"/></svg>
+  <div style="font-size:${Math.round(s * 0.62)}px;font-weight:800;letter-spacing:-.02em">Gangway</div></div>`
+const browser = (img, style, h, url = "gangway-saas-starter.vercel.app") => `<div class="browser" style="${style}"><div class="bar"><i></i><i></i><i></i><span>${url}</span></div><div style="height:${h}px;overflow:hidden"><img src="${S(img)}"></div></div>`
+const phone = (img, style, h) => `<div class="phone" style="${style}"><div class="scr"><div style="height:${h}px;overflow:hidden"><img src="${S(img)}"></div></div></div>`
+const head = (code, title, sub) => `
+  <div style="position:absolute;left:88px;top:64px;right:88px">
+    <div style="display:flex;justify-content:space-between;align-items:center">${mark(38)}<p style="font:14px ui-monospace,Menlo,monospace;color:var(--soft)">${code} · booleanworks.com</p></div>
+    <h1 style="font-size:54px;line-height:1.1;margin-top:38px;max-width:1320px">${title}</h1>
+    <p style="font-size:21px;line-height:1.5;margin-top:16px;color:var(--soft);max-width:1240px">${sub}</p>
+  </div>`
+let html = ""
+if (mode === "cover") {
+  html = `
+  <div style="position:absolute;left:84px;top:96px;width:520px">
+    ${mark(52)}
+    <p class="eyebrow" style="margin-top:56px">SaaS starter · Next.js · Stripe</p>
+    <h1 style="font-size:56px;line-height:1.05;margin-top:18px">Everything your SaaS needs before its first feature.</h1>
+    <p style="font-size:20px;line-height:1.5;margin-top:26px;color:var(--soft)">Accounts, organisations and invites, owner/admin/member roles, per-seat Stripe billing and an audit trail — built and tested.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:30px"><span class="chip">Signed Stripe webhooks</span><span class="chip">Postgres or zero-config sandbox</span><span class="chip">Roles checked on the server</span></div>
+  </div>
+  ${browser("desktop-billing", "left:672px;top:96px;width:848px", 520)}
+  ${browser("desktop-team", "left:752px;top:664px;width:768px", 430)}
+  ${phone("mobile-app", "left:600px;top:556px;width:236px", 470)}`
+} else if (mode === "fiverr" || mode === "og") {
+  const og = mode === "og"
+  html = `
+  <div style="position:absolute;left:56px;top:${og ? 64 : 84}px;width:${og ? 430 : 470}px">
+    ${mark(og ? 36 : 42)}
+    <p class="eyebrow" style="margin-top:${og ? 34 : 46}px;font-size:13px">SaaS starter · Stripe billing</p>
+    <h1 style="font-size:${og ? 42 : 48}px;line-height:1.06;margin-top:14px">Teams, roles and billing, done properly.</h1>
+    <p style="font-size:${og ? 17 : 19}px;line-height:1.5;margin-top:18px;color:var(--soft)">The half of a SaaS every founder rebuilds. Try the live demo.</p>
+  </div>
+  ${browser("desktop-billing", `left:${og ? 516 : 572}px;top:${og ? 64 : 84}px;width:${og ? 640 : 680}px`, og ? 404 : 450)}
+  ${phone("mobile-team", `left:${og ? 968 : 1040}px;top:${og ? 250 : 300}px;width:${og ? 188 : 204}px`, og ? 330 : 400)}`
+} else if (mode === "dribbble") {
+  html = `
+  ${browser("desktop-app", "left:66px;top:84px;width:960px", 600)}
+  ${browser("desktop-roles", "left:170px;top:664px;width:880px", 470)}
+  ${phone("mobile-billing", "left:1110px;top:84px;width:400px", 780)}
+  <div style="position:absolute;left:1112px;top:980px">${mark(52)}</div>`
+} else if (mode === "frame") {
+  html = `${head(q.get("code"), q.get("title"), q.get("sub"))}
+  ${browser(q.get("shot"), "left:92px;top:356px;width:1416px", 790)}`
+} else if (mode === "phones") {
+  const shots = q.get("shots").split(",")
+  html = `${head(q.get("code"), q.get("title"), q.get("sub"))}
+  ${shots.map((s, i) => phone(s, `left:${150 + i * 462}px;top:${i === 1 ? 340 : 380}px;width:378px`, 760)).join("")}`
+}
+document.body.innerHTML = html
+</script>
+</body>
+</html>
